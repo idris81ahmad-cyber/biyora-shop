@@ -111,9 +111,15 @@ export default function AdminDashboard() {
 
   const loadProducts = async () => {
     try {
-      const res = await fetch("/api/products");
+      // Admins need to see drafts and listings awaiting review as well.
+      const res = await fetch("/api/admin/products", {
+        credentials: "include",
+        cache: "no-store",
+      });
+      if (!res.ok) throw new Error("Failed to load products");
       const data = await res.json();
-      setProducts(Array.isArray(data) ? data : []);
+      if (!Array.isArray(data)) throw new Error("Failed to load products");
+      setProducts(data);
     } catch {
       toast.error("Failed to load products");
     } finally {
@@ -121,9 +127,13 @@ export default function AdminDashboard() {
     }
   };
 
+  const isAdmin = status === "authenticated" && session?.user?.role === "admin";
+
   useEffect(() => {
-    loadProducts();
-  }, []);
+    if (isAdmin) {
+      loadProducts();
+    }
+  }, [isAdmin]);
 
   useEffect(() => {
     if (!session) return;

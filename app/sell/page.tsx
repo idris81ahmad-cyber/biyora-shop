@@ -47,7 +47,7 @@ export default function SellPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-12">
       <p className="text-xs tracking-[3px] text-[#C5A46E]">SELL WITH BIYORA</p>
-      <h1 className="text-4xl font-semibold tracking-tight mt-2">Bring your cloth to Kantin Kwari's standard</h1>
+      <h1 className="text-4xl font-semibold tracking-tight mt-2">Bring your cloth to Kantin Kwari&apos;s standard</h1>
       <p className="text-[#6B5F54] mt-3 leading-relaxed">
         BIYORA lists its own fabrics first. When a seller is approved, their cloth still passes a Kwari review
         before it appears in the shop. You keep the sale, BIYORA keeps a fee you can see before you join.
